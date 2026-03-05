@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavender Nest ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="app-header">
+    <div class="header-left">
+      <div class="clock-time">
+        <span id="clk-h">00</span>:<span id="clk-m">00</span>
+        <span class="clock-sec" id="clk-s">00</span>
+      </div>
+      <div class="clock-date" id="clk-date">—</div>
+      <div class="clock-day"><span id="clk-day">—</span></div>
+    </div>
+    <button class="mode-btn" id="mode-btn" title="Toggle dark/light mode">🌙</button>
+  </div>
+
+  <!-- NAVIGATION BUTTONS -->
+  <div class="nav-buttons">
+    <button class="nav-btn active" data-nav="todo">
+      <span class="nav-badge" id="badge-todo"></span>
+      <span class="nav-btn-icon">📋</span>
+      <span class="nav-btn-label">To Do</span>
+    </button>
+    <button class="nav-btn" data-nav="academic">
+      <span class="nav-badge" id="badge-academic"></span>
+      <span class="nav-btn-icon">🎓</span>
+      <span class="nav-btn-label">Academic</span>
+    </button>
+    <button class="nav-btn" data-nav="habits">
+      <span class="nav-badge" id="badge-habits"></span>
+      <span class="nav-btn-icon">🔥</span>
+      <span class="nav-btn-label">Habits</span>
+    </button>
+    <button class="nav-btn" data-nav="planning">
+      <span class="nav-badge" id="badge-planning"></span>
+      <span class="nav-btn-icon">🗓️</span>
+      <span class="nav-btn-label">Planning</span>
+    </button>
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-card glass-card">
+    <div class="input-row">
+      <input class="task-input" id="task-input" placeholder="💜 What's on your mind?" autocomplete="off">
+      <button class="add-btn" id="add-btn">+ Add</button>
+    </div>
+    <div class="options-row">
+      <button class="opt-chip active" data-priority="medium">Medium</button>
+      <button class="opt-chip" data-priority="high">High</button>
+      <button class="opt-chip" data-priority="low">Low</button>
+    </div>
+    <div class="options-row">
+      <button class="opt-chip active" data-category="education">Education</button>
+      <button class="opt-chip" data-category="work">Work</button>
+      <button class="opt-chip" data-category="personal">Personal</button>
+      <button class="opt-chip" data-category="other">Other</button>
+    </div>
+    <div class="options-row">
+      <input type="date" class="date-chip" id="task-date" style="width:100%;flex:1;">
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap glass-card">
+    <div class="prog-row">
+      <span class="prog-label">🌷 Daily Progress</span>
+      <span class="prog-pct" id="prog-pct">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- PAGE: TO DO -->
+  <div class="section-page active" id="page-todo">
+    <div class="page-card">
+      <div class="section-head">
+        <div class="section-title">💜 To Do List</div>
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all"     data-sec="todo">All</button>
+          <button class="tab"        data-filter="pending" data-sec="todo">Active</button>
+          <button class="tab"        data-filter="done"    data-sec="todo">Done</button>
+        </div>
+      </div>
+      <div class="task-list" id="list-todo"></div>
+      <div class="empty" id="empty-todo"><div class="empty-icon">🌸</div><div class="empty-text">Nothing here yet!</div><div class="empty-sub">Add a task above to get started</div></div>
+    </div>
+    <div class="footer-stats glass-card">
+      <div class="stat"><div class="stat-num" id="st-total">0</div><div class="stat-lbl">Total</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num" id="st-done">0</div><div class="stat-lbl">Done</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num" id="st-left">0</div><div class="stat-lbl">Left</div></div>
+      <button class="clear-btn" id="clear-btn">🗑️ Clear</button>
+    </div>
+  </div>
+
+  <!-- PAGE: ACADEMIC -->
+  <div class="section-page" id="page-academic">
+    <div class="page-card">
+      <div class="section-head">
+        <div class="section-title">🎓 Academic</div>
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all"     data-sec="academic">All</button>
+          <button class="tab"        data-filter="pending" data-sec="academic">Active</button>
+          <button class="tab"        data-filter="done"    data-sec="academic">Done</button>
+        </div>
+      </div>
+
+      <div class="task-list" id="list-academic"></div>
+      <div class="empty" id="empty-academic"><div class="empty-icon">📚</div><div class="empty-text">No academic tasks yet!</div><div class="empty-sub">Use the subject chips above or add a task</div></div>
+    </div>
+  </div>
+
+  <!-- PAGE: HABITS -->
+  <div class="section-page" id="page-habits">
+    <div class="page-card">
+      <div class="section-head">
+        <div class="section-title">🌺 Habits</div>
+        <button class="tab" id="add-habit-btn" style="background:linear-gradient(135deg,var(--lav1),var(--lav2));color:#fff;border-color:transparent;">+ New Habit</button>
+      </div>
+      <div class="habit-form-card glass-card" id="habit-form">
+      <div class="habit-form-row">
+        <input id="habit-name-input" class="task-input" placeholder="Habit name..." style="flex:1;">
+        <select id="habit-icon-select" class="date-chip" style="width:76px;font-size:18px;">
+          <option>🏃</option><option>💧</option><option>📖</option><option>🧘</option>
+          <option>💪</option><option>🥗</option><option>😴</option><option>✍️</option>
+          <option>🎵</option><option>🌿</option><option>🧹</option><option>🚴</option>
+        </select>
+      </div>
+      <div class="habit-form-btns">
+        <button class="add-btn" onclick="addHabit()" style="flex:1;padding:10px 0;">Add Habit</button>
+        <button class="opt-chip" onclick="document.getElementById('habit-form').style.display='none'" style="flex:1;padding:10px 0;text-align:center;">Cancel</button>
+      </div>
+    </div>
+    <div class="habit-grid" id="habit-grid"></div>
+    <div class="empty" id="empty-habits">
+      <div class="empty-icon">🌱</div>
+      <div class="empty-text">No habits yet!</div>
+      <div class="empty-sub">Create habits to track them daily</div>
+    </div>
+    <div class="footer-stats glass-card">
+      <div class="stat"><div class="stat-num" id="st-habits">0</div><div class="stat-lbl">Habits</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num" id="st-streak">0</div><div class="stat-lbl">Days Done</div></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><div class="stat-num" id="st-hpct">0%</div><div class="stat-lbl">Today</div></div>
+    </div>
+  </div>
+
+  <!-- PAGE: PLANNING -->
+  <div class="section-page" id="page-planning">
+    <div class="page-card">
+      <div class="section-head">
+        <div class="section-title">🌼 Planning</div>
+        <div class="filter-tabs">
+          <button class="tab active" data-filter="all"     data-sec="planning">All</button>
+          <button class="tab"        data-filter="pending" data-sec="planning">Active</button>
+          <button class="tab"        data-filter="done"    data-sec="planning">Done</button>
+        </div>
+      </div>
+      <div class="planning-group">
+        <div class="planning-group-label">🌅 Today</div>
+        <div class="task-list" id="list-planning-today"></div>
+      </div>
+      <div class="planning-group">
+        <div class="planning-group-label">📅 This Week</div>
+        <div class="task-list" id="list-planning-week"></div>
+      </div>
+      <div class="planning-group">
+        <div class="planning-group-label">🔮 Later</div>
+        <div class="task-list" id="list-planning-later"></div>
+      </div>
+      <div class="empty" id="empty-planning">
+        <div class="empty-icon">🗓️</div>
+        <div class="empty-text">No planned tasks!</div>
+        <div class="empty-sub">Add due dates to tasks to see them here</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
